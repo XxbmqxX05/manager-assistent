@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="description" content="Control administrativo de turnos Popeyes Benavides">
+
+    <title>Popeyes Manager | Benavides</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">POPEYES · BENAVIDES</p>
+                <h1>Mi turno</h1>
+                <p class="header-subtitle">Control administrativo</p>
+            </div>
+
+            <span class="status-badge">Mi gestión</span>
+        </header>
+
+        <main id="main-content">
+
+            <!-- PANEL PRINCIPAL -->
+            <section id="dashboard">
+
+                <section class="welcome-card">
+                    <p class="muted">CONTROL DE TURNO</p>
+                    <h2>Bienvenido</h2>
+                    <p id="current-date">Cargando fecha...</p>
+                </section>
+
+                <!-- INDICADORES -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Completadas</span>
+                        <strong id="completed-count">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Por hacer</span>
+                        <strong id="pending-count">0</strong>
+                    </article>
+
+                </div>
+
+                <!-- PROGRESO -->
+                <section class="panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="muted">RESUMEN</p>
+                            <h2>Control del turno</h2>
+                        </div>
+
+                        <span id="progress-label">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                    <div id="task-list"></div>
+
+                </section>
+
+                <!-- NOVEDADES Y ENCARGOS -->
+                <section class="panel" id="notes-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="muted">SEGUIMIENTO ADMINISTRATIVO</p>
+                            <h2>Novedades y encargos</h2>
+                        </div>
+
+                        <span class="notes-icon">✎</span>
+                    </div>
+
+                    <p class="section-description">
+                        Registra indicaciones de supervisión, novedades,
+                        pendientes y recordatorios de tu turno.
+                    </p>
+
+                    <form id="note-form">
+
+                        <label for="note-type">Tipo de registro</label>
+
+                        <select id="note-type" required>
+                            <option value="Encargo de supervisora">
+                                Encargo de supervisora
+                            </option>
+
+                            <option value="Novedad">Novedad</option>
+
+                            <option value="Seguimiento">Seguimiento</option>
+
+                            <option value="Recordatorio">Recordatorio</option>
+                        </select>
+
+                        <label for="note-title">Título</label>
+
+                        <input type="text" id="note-title" placeholder="Ej. Enviar reporte de merma" maxlength="100"
+                            required>
+
+                        <label for="note-description">Detalles</label>
+
+                        <textarea id="note-description" placeholder="Escribe qué te indicaron o qué debes recordar..."
+                            rows="4" maxlength="1000"></textarea>
+
+                        <label for="note-time">¿A qué hora debo hacerlo?</label>
+
+                        <input type="time" id="note-time">
+
+                        <button type="submit" class="add-note-button">
+                            + Guardar registro
+                        </button>
+
+                    </form>
+
+                    <div class="notes-divider"></div>
+
+                    <div class="notes-list-heading">
+                        <h3>Mis registros</h3>
+                        <span id="notes-count">0 registros</span>
+                    </div>
+
+                    <div id="notes-list">
+
+                        <p class="empty-notes">
+                            Todavía no tienes novedades ni encargos registrados.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>POPEYES MANAGER · BENAVIDES</p>
+            <span>Control personal de gestión</span>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
